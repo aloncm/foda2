@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis FODA - EST 88</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: 100vh;
+            line-height: 1.6;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: #ffffff;
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .header .subtitle {
+            font-size: 1.1rem;
+            color: #64748b;
+            font-weight: 400;
+        }
+
+        .foda-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .foda-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .foda-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--accent-color);
+            border-radius: 20px 20px 0 0;
+        }
+
+        .foda-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .fortalezas {
+            --accent-color: #059669;
+            background: white;
+        }
+
+        .oportunidades {
+            --accent-color: #2563eb;
+            background: white;
+        }
+
+        .debilidades {
+            --accent-color: #ea580c;
+            background: white;
+        }
+
+        .amenazas {
+            --accent-color: #dc2626;
+            background: white;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-right: 1rem;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: var(--accent-color);
+            color: white;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1f2937;
+            background: var(--accent-color);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card-content ul {
+            list-style: none;
+        }
+
+        .card-content li {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+            position: relative;
+            font-size: 0.95rem;
+            color: #4b5563;
+            line-height: 1.6;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .item-image {
+            width: 80px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            flex-shrink: 0;
+        }
+
+        .item-content {
+            flex: 1;
+        }
+
+        .card-content li:before {
+            display: none;
+        }
+
+        .card-content strong {
+            color: #1f2937;
+            font-weight: 600;
+        }
+
+        .iso-section {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+            border-left: 5px solid #6366f1;
+        }
+
+        .iso-section h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .iso-section h3:before {
+            content: '📋';
+            margin-right: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .iso-section p {
+            color: #475569;
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .foda-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .foda-card {
+                padding: 1.5rem;
+            }
+
+            .card-title {
+                font-size: 1.3rem;
+            }
+
+            .card-content li {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .item-image {
+                width: 80px;
+                height: 60px;
+                margin-bottom: 0.5rem;
+            }
+        }
+
+        @media (max-width: 1024px) and (min-width: 769px) {
+            .foda-grid {
+                grid-template-columns: 1fr;
+                max-width: 800px;
+            }
+        }
+        /* Efectos de hover adicionales */
+        .foda-card:hover .card-icon {
+            transform: scale(1.1);
+        }
+
+        .card-icon {
+            transition: transform 0.3s ease;
+        }
+
+        /* Gradientes específicos para cada sección */
+        .fortalezas .card-icon {
+            background: #059669;
+        }
+
+        .oportunidades .card-icon {
+            background: #2563eb;
+        }
+
+        .debilidades .card-icon {
+            background: #ea580c;
+        }
+
+        .amenazas .card-icon {
+            background: #dc2626;
+        }
+
+        .fortalezas .card-content li:before {
+            background: linear-gradient(135deg, #10b981, #059669);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .oportunidades .card-content li:before {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .debilidades .card-content li:before {
+            background: linear-gradient(135deg, #f59e0b, #ea580c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .amenazas .card-content li:before {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Análisis FODA</h1>
+            <div class="subtitle">Escuela Secundaria Técnica 88 (EST 88)</div>
+        </div>
+
+        <div class="foda-grid">
+            <!-- FORTALEZAS -->
+            <div class="foda-card fortalezas">
+                <div class="card-header">
+                    <div class="card-icon">💪</div>
+                    <div class="card-title">Fortalezas</div>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li>
+                            <img src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Estructura organizacional" class="item-image">
+                            <div class="item-content">
+                                <strong>Liderazgo y Estructura Organizacional:</strong> La escuela cuenta con una dirección establecida a cargo de un director y subdirecciones académica y de gestión escolar, lo que asegura una jerarquía administrativa clara para la toma de decisiones.
+                            </div>
+                        </li>
+                        <li>
+                            <img src="https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Personal docente" class="item-image">
+                            <div class="item-content">
+                                <strong>Personal Docente Especializado:</strong> Existe una plantilla robusta de profesores organizados por "Campos Formativos" (Lenguajes, Saberes científicos, Ética, y lo Humano/Comunitario), lo que garantiza la cobertura de todas las áreas pedagógicas requeridas por la Nueva Escuela Mexicana.
+                            </div>
+                        </li>
+                        <li>
+                            <img src="https://images.pexels.com/photos/3184338/pexels-photo-3184338.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Educación inclusiva" class="item-image">
+                            <div class="item-content">
+                                <strong>Enfoque en la Inclusión:</strong> La presencia de la Unidad de Educación para la Inclusión y la Equidad (UDEEI) permite adaptar las estrategias para alumnos con barreras de aprendizaje o discapacidad.
+                            </div>
+                        </li>
+                        <li>
+                            <img src="https://images.pexels.com/photos/3862365/pexels-photo-3862365.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Educación técnica" class="item-image">
+                            <div class="item-content">
+                                <strong>Especialización Técnica:</strong> A diferencia de las secundarias generales, la EST 88 ofrece talleres de Electrónica y Administración Financiera, proporcionando a los alumnos habilidades técnicas competitivas para el mercado laboral o para ingresar a niveles superiores como el IPN.
+                            </div>
+                        </li>
+                        <li>
+                            <img src="https://images.pexels.com/photos/4144179/pexels-photo-4144179.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Tecnología educativa" class="item-image">
+                            <div class="item-content">
+                                <strong>Canales de Comunicación Digital:</strong> La institución utiliza activamente un portal de Google Sites y cuentas institucionales de Google para mantener informada a la comunidad y gestionar el aprendizaje híbrido, se cuenta con servicio de internet para toda la escuela, el ultimo proyecto federal realizado, es el nombrado "aulas digitales".
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- OPORTUNIDADES -->
+            <div class="foda-card oportunidades">
+                <div class="card-header">
+                    <div class="card-icon">🚀</div>
+                    <div class="card-title">Oportunidades</div>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li>
+                            <img src="https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Mejora de infraestructura" class="item-image">
+                            <div class="item-content">
+                                <strong>Programas de Mejora de Infraestructura:</strong> El acceso al programa "La Escuela es Nuestra / Mejor Escuela" permite que la asamblea de padres y maestros gestione fondos directos para reparaciones y equipamiento, no se cuenta con algún proyecto a corto plazo para la renovacion de software y hardware.
+                            </div>
+                        </li>
+                        <li>
+                            <img src="https://images.pexels.com/photos/4386467/pexels-photo-4386467.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Servicios de salud" class="item-image">
+                            <div class="item-content">
+                                <strong>Vinculación con Servicios de Salud y Bienestar:</strong> La escuela sirve como eje para campañas de vacunación (ej. Sarampión) y acceso a programas sociales del SIPINNA y becas gubernamentales.
+                            </div>
+                        </li>
+                        <li>
+                            <img src="https://images.pexels.com/photos/3862132/pexels-photo-3862132.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Demanda de formación técnica" class="item-image">
+                            <div class="item-content">
+                                <strong>Alta Demanda de Formación Técnica:</strong> La ubicación en una zona urbana densa y la cercanía con polos comerciales en Álvaro Obregón incrementan la relevancia de sus talleres técnicos (como Administración Financiera).
+                            </div>
+                        </li>
+                        <li>
+                            <img src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Preparación académica" class="item-image">
+                            <div class="item-content">
+                                <strong>Preparación para COMIPEMS:</strong> La formación en razonamiento científico y lenguajes está alineada con los requisitos de ingreso para instituciones de alta demanda como la UNAM e IPN.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- DEBILIDADES -->
+            <div class="foda-card debilidades">
+                <div class="card-header">
+                    <div class="card-icon">⚠️</div>
+                    <div class="card-title">Debilidades</div>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li>
+                            <img src="https://images.pexels.com/photos/4144923/pexels-photo-4144923.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Tecnología obsoleta" class="item-image">
+                            <div class="item-content">
+                                <strong>Obsolescencia Tecnológica Crítica:</strong> El laboratorio de cómputo cuenta con tecnología Pentium 1, la cual es extremadamente antigua y limita el desarrollo de competencias digitales modernas. Además, el 20% de los equipos (6 de 30) están dañados, reduciendo la capacidad de atención por alumno.
+                            </div>
+                        </li>
+                        <li>
+                            <img src="https://images.pexels.com/photos/8471929/pexels-photo-8471929.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Aulas saturadas" class="item-image">
+                            <div class="item-content">
+                                <strong>Posible Hacinamiento:</strong> Con una población de 961 alumnos distribuidos en 19 aulas, el promedio es de aproximadamente 50 alumnos por salón, lo que puede dificultar el control de grupo y la atención personalizada en el marco de la calidad educativa.
+                            </div>
+                        </li>
+                        <li>
+                            <img src="https://images.pexels.com/photos/8471928/pexels-photo-8471928.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Procesos administrativos" class="item-image">
+                            <div class="item-content">
+                                <strong>Procesos Administrativos Manuales:</strong> El proceso de reinscripción todavía requiere que los padres descarguen, impriman y llenen documentos manualmente, lo que representa una ineficiencia en la digitalización de la gestión escolar.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- AMENAZAS -->
+            <div class="foda-card amenazas">
+                <div class="card-header">
+                    <div class="card-icon">🛡️</div>
+                    <div class="card-title">Amenazas</div>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li>
+                            <img src="https://images.pexels.com/photos/8471710/pexels-photo-8471710.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Entorno urbano complejo" class="item-image">
+                            <div class="item-content">
+                                <strong>Entorno Socio-Geográfico Complejo:</strong> La escuela se ubica en la colonia Piloto Adolfo López Mateos (Álvaro Obregón), una zona de alta densidad con una topografía de barrancas y colinas que refleja dinámicas sociales complejas y posibles asentamientos vulnerables.
+                            </div>
+                        </li>
+                        <li>
+                            <img src="https://images.pexels.com/photos/8471709/pexels-photo-8471709.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Seguridad escolar" class="item-image">
+                            <div class="item-content">
+                                <strong>Riesgos de Seguridad:</strong> La mención de equipos de Prefectura para gestionar la disciplina y la seguridad sugiere una exposición constante a riesgos del entorno urbano que pueden afectar la integridad de los estudiantes.
+                            </div>
+                        </li>
+                        <li>
+                            <img src="https://images.pexels.com/photos/5212345/pexels-photo-5212345.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Brecha digital" class="item-image">
+                            <div class="item-content">
+                                <strong>Brecha Digital:</strong> El modelo de comunicación y aprendizaje depende de que los alumnos tengan acceso a internet y dispositivos en casa para utilizar sus cuentas de Google; la falta de este acceso en familias de bajos recursos pone en riesgo el cumplimiento de los objetivos de calidad.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="iso-section">
+            <h3>Perspectiva ISO 9001:2015</h3>
+            <p>Desde la perspectiva de la ISO 9001:2015, la situación de las computadoras Pentium 1 se clasifica como una <strong>no conformidad en la gestión de recursos</strong> (Cláusula 7.1.3), ya que la infraestructura debe ser adecuada para lograr la conformidad de los servicios educativos. En cuanto a la zona, aunque las fuentes no usan la palabra "peligrosa", describen "dinámicas sociales complejas" y "vulnerabilidad", lo cual, para un análisis de riesgos de calidad, debe considerarse como una zona de riesgo social que requiere medidas preventivas. Esta interpretación es un análisis experto y puede requerir verificación de campo independiente.</p>
+        </div>
+
+        <div class="footer">
+            <p>Análisis FODA - EST 88 | Documento de Análisis Estratégico</p>
+        </div>
+    </div>
+</body>
+</html>
